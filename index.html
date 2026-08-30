@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoB Max Savings Calculator - Loan Offset Optimizer</title>
+    <meta name="description" content="Calculate and visualize your interest savings and loan amortization with Bank of Baroda (BoB) Max Savings linked account benefits. Compare normal vs. offset loans.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>BoB Max Savings</h1>
+                    <span class="tagline">Linked Savings & Offset Loan Optimizer</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="btn-icon" aria-label="Toggle light/dark theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-grid">
+            <!-- Left Panel: Inputs -->
+            <section class="panel panel-inputs card">
+                <div class="panel-header">
+                    <h2>Loan & Savings Parameters</h2>
+                    <p class="panel-subtitle">Configure your loan details and linked savings account balance</p>
+                </div>
+                
+                <div class="inputs-container">
+                    <!-- Loan Principal -->
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label for="input-principal">Remaining Loan Balance</label>
+                            <div class="input-with-symbol">
+                                <span class="symbol">₹</span>
+                                <input type="number" id="input-principal" min="100000" max="100000000" step="50000" value="5000000">
+                            </div>
+                        </div>
+                        <input type="range" id="slider-principal" min="100000" max="20000000" step="50000" value="5000000" class="custom-slider">
+                        <div class="range-labels">
+                            <span>₹1L</span>
+                            <span>₹1Cr</span>
+                            <span>₹2Cr</span>
+                        </div>
+                    </div>
+
+                    <!-- Interest Rate -->
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label for="input-rate">Annual Interest Rate</label>
+                            <div class="input-with-symbol">
+                                <input type="number" id="input-rate" min="1" max="25" step="0.05" value="8.50">
+                                <span class="symbol">%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-rate" min="3" max="18" step="0.05" value="8.50" class="custom-slider">
+                        <div class="range-labels">
+                            <span>3%</span>
+                            <span>10%</span>
+                            <span>18%</span>
+                        </div>
+                    </div>
+
+                    <!-- Tenure -->
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label for="input-tenure">Remaining Tenure (Years)</label>
+                            <div class="input-with-symbol">
+                                <input type="number" id="input-tenure" min="1" max="30" step="1" value="20">
+                                <span class="symbol">yrs</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-tenure" min="1" max="30" step="1" value="20" class="custom-slider">
+                        <div class="range-labels">
+                            <span>1 yr</span>
+                            <span>15 yrs</span>
+                            <span>30 yrs</span>
+                        </div>
+                    </div>
+
+                    <!-- EMI -->
+                    <div class="input-group highlight-input">
+                        <div class="input-label-row">
+                            <label for="input-emi">Monthly EMI Amount</label>
+                            <div class="input-with-symbol">
+                                <span class="symbol">₹</span>
+                                <input type="number" id="input-emi" min="1000" max="1000000" step="500" value="43391">
+                            </div>
+                        </div>
+                        <div class="emi-help-row">
+                            <span class="info-badge">Auto-calculated Standard EMI</span>
+                            <button id="btn-reset-emi" class="text-btn">Reset to Standard</button>
+                        </div>
+                    </div>
+
+                    <!-- Linked Savings (Offset) -->
+                    <div class="input-group savings-accent">
+                        <div class="input-label-row">
+                            <label for="input-offset">Initial Linked Savings Balance</label>
+                            <div class="input-with-symbol">
+                                <span class="symbol">₹</span>
+                                <input type="number" id="input-offset" min="0" max="100000000" step="10000" value="1000000">
+                            </div>
+                        </div>
+                        <input type="range" id="slider-offset" min="0" max="10000000" step="25000" value="1000000" class="custom-slider">
+                        <div class="range-labels">
+                            <span>₹0</span>
+                            <span>₹50L</span>
+                            <span>₹1Cr</span>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Savings Addition -->
+                    <div class="input-group savings-accent">
+                        <div class="input-label-row">
+                            <label for="input-monthly-save">Monthly Savings Addition</label>
+                            <div class="input-with-symbol">
+                                <span class="symbol">₹</span>
+                                <input type="number" id="input-monthly-save" min="0" max="1000000" step="1000" value="15000">
+                            </div>
+                        </div>
+                        <input type="range" id="slider-monthly-save" min="0" max="100000" step="1000" value="15000" class="custom-slider">
+                        <div class="range-labels">
+                            <span>₹0</span>
+                            <span>₹50K</span>
+                            <span>₹100K</span>
+                        </div>
+                    </div>
+
+                    <!-- Rate Change Schedule -->
+                    <div class="rate-changes-section">
+                        <div class="rate-changes-header rate-changes-toggle" id="rate-changes-toggle">
+                            <div class="rate-changes-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                <span>Rate Change Schedule</span>
+                                <span class="rate-count-badge" id="rate-count-badge">0 changes</span>
+                            </div>
+                            <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="rate-changes-body" id="rate-changes-body">
+                            <p class="rate-changes-hint">Simulate RBI rate cuts/hikes applied from a specific month onwards. The EMI stays fixed; the loan tenure adjusts.</p>
+                            <div id="rate-changes-list">
+                                <!-- Dynamic rate change entries injected here -->
+                            </div>
+                            <button id="btn-add-rate-change" class="btn-add-change">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Rate Change
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Outputs & Metrics -->
+            <section class="panel panel-outputs">
+                <!-- Top Row: Core Metrics -->
+                <div class="metrics-grid">
+                    <!-- Interest Saved Card -->
+                    <div class="metric-card glow-green">
+                        <div class="metric-icon green">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-details">
+                            <h3>Total Interest Saved</h3>
+                            <div class="metric-value" id="val-interest-saved">₹2,845,910</div>
+                            <div class="metric-comparison">
+                                <span class="percentage" id="val-interest-saved-pct">52.6% saved</span> of total interest
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tenure Reduced Card -->
+                    <div class="metric-card glow-blue">
+                        <div class="metric-icon blue">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="metric-details">
+                            <h3>Loan Closed Earlier By</h3>
+                            <div class="metric-value" id="val-time-saved">11 years 4 months</div>
+                            <div class="metric-comparison">
+                                New tenure: <span id="val-new-duration">8 yrs 8 mos</span> instead of 20 yrs
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Effective Rate Card -->
+                    <div class="metric-card glow-purple">
+                        <div class="metric-icon purple">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </div>
+                        <div class="metric-details">
+                            <h3>Effective Net Rate</h3>
+                            <div class="metric-value" id="val-effective-rate">4.12%</div>
+                            <div class="metric-comparison">
+                                Nominal rate: <span id="val-nominal-rate">8.50%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison & Chart Card -->
+                <div class="card chart-card">
+                    <div class="chart-header">
+                        <div class="tab-selectors">
+                            <button id="tab-chart-balance" class="tab-btn active" data-tab="balance">Outstanding Balance Curve</button>
+                            <button id="tab-chart-interest" class="tab-btn" data-tab="interest">Cumulative Interest Paid</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="amortizationChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Numerical Comparison Table Card -->
+                <div class="card summary-card">
+                    <div class="summary-header">
+                        <h3>Comparison Overview</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="summary-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Standard Loan</th>
+                                    <th class="highlight-column">BoB Max Savings Loan</th>
+                                    <th>Difference</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="row-title">Total Payments</td>
+                                    <td id="table-normal-payments">₹10,413,840</td>
+                                    <td id="table-offset-payments" class="highlight-column">₹7,567,930</td>
+                                    <td id="table-diff-payments" class="green-text">-₹2,845,910</td>
+                                </tr>
+                                <tr>
+                                    <td class="row-title">Total Interest Paid</td>
+                                    <td id="table-normal-interest">₹5,413,840</td>
+                                    <td id="table-offset-interest" class="highlight-column">₹2,567,930</td>
+                                    <td id="table-diff-interest" class="green-text">-₹2,845,910</td>
+                                </tr>
+                                <tr>
+                                    <td class="row-title">Repayment Period</td>
+                                    <td id="table-normal-months">240 months (20.0 yrs)</td>
+                                    <td id="table-offset-months" class="highlight-column">104 months (8.7 yrs)</td>
+                                    <td id="table-diff-months" class="green-text">-136 months (11.3 yrs)</td>
+                                </tr>
+                                <tr>
+                                    <td class="row-title">Savings Growth (End)</td>
+                                    <td>N/A</td>
+                                    <td id="table-savings-growth" class="highlight-column">₹2,560,000</td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Detailed Schedule Section -->
+        <section class="card schedule-section">
+            <div class="schedule-header">
+                <div class="schedule-title-area">
+                    <h2>Amortization Schedule</h2>
+                    <p class="panel-subtitle">Month-by-month breakdown of interest charge and principal offset benefits</p>
+                </div>
+                <div class="schedule-controls">
+                    <div class="schedule-toggle-group">
+                        <button id="btn-schedule-normal" class="toggle-btn" data-schedule="normal">Standard Loan</button>
+                        <button id="btn-schedule-offset" class="toggle-btn active" data-schedule="offset">BoB Max Savings</button>
+                    </div>
+                    <button id="btn-export-csv" class="btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Schedule Table -->
+            <div class="table-responsive schedule-table-wrapper">
+                <table class="schedule-table" id="amortization-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Rate</th>
+                            <th>Opening Balance</th>
+                            <th>Savings Offset</th>
+                            <th>Interest Charged</th>
+                            <th>Principal Repaid</th>
+                            <th>EMI Paid</th>
+                            <th>Ending Balance</th>
+                            <th>Cumulative Interest</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedule-tbody">
+                        <!-- Dynamic rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    Showing <span id="pag-start">1</span> to <span id="pag-end">10</span> of <span id="pag-total">240</span> months
+                </div>
+                <div class="pagination-buttons">
+                    <button id="btn-pag-prev" class="btn-icon-small" disabled>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <span class="page-number" id="pag-current">Page 1</span>
+                    <button id="btn-pag-next" class="btn-icon-small">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Designed for Bank of Baroda Max Savings Linked Account. Interest is calculated on the daily outstanding balance minus linked savings account balance.</p>
+            <p>&copy; 2026 BoB Max Savings Optimizer. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Alert / Validation Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message">EMI is too low to cover the monthly interest.</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
