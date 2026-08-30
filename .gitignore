@@ -1,0 +1,9 @@
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# No build output or dependencies needed — this is a pure static site
